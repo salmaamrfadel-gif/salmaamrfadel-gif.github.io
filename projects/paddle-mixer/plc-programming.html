@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLC programming · 2024 | Automated Paddle Mixer | Salma Amr Agamy</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../review.css"><link rel="stylesheet" href="../../portfolio.css"><body class="mixer"><nav class="review-nav" aria-label="Portfolio"><a href="../../index.html#projects">Salma Amr Agamy / Projects</a><a href="../paddle-mixer/index.html" aria-current="page">Paddle Mixer</a><a href="../am-robot/index.html">Eight-Wheel Robot</a><a href="../digital-factory/index.html">Digital Factory</a><a href="../../index.html#contact">Contact</a></nav><header><div class="mark">⟐</div><div><h1>Automated Paddle Mixer</h1>PLC programming · Alexandria University</div><span class="tag">TEAM PROJECT</span></header>
+<nav class="tabs" aria-label="Mixer sections"><a href="index.html#simulation">HMI simulation</a><a href="plc-programming.html" aria-current="page">PLC programming · 2024</a></nav>
+<main class="archive">
+<div id="contents"><h2>2024 team project · Original thesis figures</h2>
+<p>18 Ladder Logic and Function Block diagrams, plus six mechanical and pneumatic figures. Select any figure to enlarge it. Page references follow the printed thesis.</p>
+<p>The captions are new interpretations of the thesis figures. Some labels are truncated. The 2026 AI-assisted HMI simulation reconstructs selected behavior separately from the original PLC work.</p>
+<nav aria-label="Figure groups"><a href="#group0">Automatic operation</a><a href="#group1">Manual operation</a><a href="#group2">Interlocks</a><a href="#group3">Output control</a><a href="#group4">Alarm logic</a><a href="#group5">Mixing timer</a><a href="#group6">Display logic</a><a href="#group7">Mechanical &amp; pneumatic context</a></nav></div>
+<section id="group0"><h2>Automatic operation<a href="#contents">Index ↑</a></h2>
+<div class="figures">
+<figure><a href="reference-images/p196-power-mode-selection-1.png" aria-label="Enlarge System enable"><img src="reference-images/p196-power-mode-selection-1.png" alt="System enable"></a>
+<figcaption><small>Thesis p. 196</small><h3>System enable</h3>The main command and normally closed ES contact feed a set coil. The second rung uses the system state to drive a lamp.</figcaption></figure>
+<figure><a href="reference-images/p196-power-mode-selection-2.png" aria-label="Enlarge Automatic selection"><img loading="lazy" src="reference-images/p196-power-mode-selection-2.png" alt="Automatic selection"></a>
+<figcaption><small>Thesis p. 196</small><h3>Automatic selection</h3>The automatic selector and system enable must both be true to energize the automatic mode coil.</figcaption></figure>
+<figure><a href="reference-images/p196-power-mode-selection-3.png" aria-label="Enlarge Manual selection"><img loading="lazy" src="reference-images/p196-power-mode-selection-3.png" alt="Manual selection"></a>
+<figcaption><small>Thesis p. 196</small><h3>Manual selection</h3>The manual selector is in series with the system enable. This network alone does not establish mutual exclusion between modes.</figcaption></figure>
+<figure><a href="reference-images/p197-auto-cycle-start-reset-1.png" aria-label="Enlarge Cycle start and reset"><img loading="lazy" src="reference-images/p197-auto-cycle-start-reset-1.png" alt="Cycle start and reset"></a>
+<figcaption><small>Thesis p. 197</small><h3>Cycle start and reset</h3>An RS block stores the automatic run request. Reset or leaving automatic mode clears the request.</figcaption></figure>
+<figure><a href="reference-images/p198-auto-initialization-1.png" aria-label="Enlarge Initialization memory"><img loading="lazy" src="reference-images/p198-auto-initialization-1.png" alt="Initialization memory"></a>
+<figcaption><small>Thesis p. 198</small><h3>Initialization memory</h3>The SR block sets stepX outside automatic mode. Entering automatic mode with step0 active clears that memory.</figcaption></figure>
+<figure><a href="reference-images/p198-auto-initialization-2.png" aria-label="Enlarge Return to step 0"><img loading="lazy" src="reference-images/p198-auto-initialization-2.png" alt="Return to step 0"></a>
+<figcaption><small>Thesis p. 198</small><h3>Return to step 0</h3>Parallel paths permit initialization, reset and return from step4 with limit feedback. Step1 clears step0.</figcaption></figure>
+<figure><a href="reference-images/p200-post-mixing-verification-1.png" aria-label="Enlarge End of mixing"><img loading="lazy" src="reference-images/p200-post-mixing-verification-1.png" alt="End of mixing"></a>
+<figcaption><small>Thesis p. 200</small><h3>End of mixing</h3>A falling-edge contact on y1 with step1 active sets step2. The screenshot does not establish a separate physical motor-stop feedback check.</figcaption></figure>
+<figure><a href="reference-images/p201-demand-discharge-opening-1.png" aria-label="Enlarge Demand-driven opening"><img loading="lazy" src="reference-images/p201-demand-discharge-opening-1.png" alt="Demand-driven opening"></a>
+<figcaption><small>Thesis p. 201</small><h3>Demand-driven opening</h3>Step2, downstream demand and the absence of pause enable step3. The latch holds the opening stage until its reset conditions occur.</figcaption></figure>
+<figure><a href="reference-images/p202-discharge-closing-1.png" aria-label="Enlarge Demand-driven closure"><img loading="lazy" src="reference-images/p202-discharge-closing-1.png" alt="Demand-driven closure"></a>
+<figcaption><small>Thesis p. 202</small><h3>Demand-driven closure</h3>A falling edge of demand during step3 sets step4. Returning to step0 or leaving automatic mode resets the closing stage.</figcaption></figure>
+<figure><a href="reference-images/p203-pause-resume-1.png" aria-label="Enlarge Pause memory"><img loading="lazy" src="reference-images/p203-pause-resume-1.png" alt="Pause memory"></a>
+<figcaption><small>Thesis p. 203</small><h3>Pause memory</h3>The pause request sets an SR memory bit. Resume clears it. Other networks use the stored state to inhibit activity.</figcaption></figure>
+</div></section>
+<section id="group1"><h2>Manual operation<a href="#contents">Index ↑</a></h2>
+<div class="figures">
+<figure><a href="reference-images/p204-manual-mode-1.png" aria-label="Enlarge Manual gate and motor branches"><img loading="lazy" src="reference-images/p204-manual-mode-1.png" alt="Manual gate and motor branches"></a>
+<figcaption><small>Thesis p. 204</small><h3>Manual gate and motor branches</h3>Three SR blocks retain opening, closing and motor requests. Gate travel feedback and the motor-off command appear in their respective reset paths.</figcaption></figure>
+</div></section>
+<section id="group2"><h2>Interlocks<a href="#contents">Index ↑</a></h2>
+<div class="figures">
+<figure><a href="reference-images/p199-auto-motor-interlocks-1.png" aria-label="Enlarge Motor permissives"><img loading="lazy" src="reference-images/p199-auto-motor-interlocks-1.png" alt="Motor permissives"></a>
+<figcaption><small>Thesis p. 199</small><h3>Motor permissives</h3>Two limit contacts and the pause condition qualify step1. Loss of either gate limit feeds the reset path alongside reset and mode changes.</figcaption></figure>
+</div></section>
+<section id="group3"><h2>Output control<a href="#contents">Index ↑</a></h2>
+<div class="figures">
+<figure><a href="reference-images/p207-outputs-alarms-1.png" aria-label="Enlarge Motor and pneumatic commands"><img loading="lazy" src="reference-images/p207-outputs-alarms-1.png" alt="Motor and pneumatic commands"></a>
+<figcaption><small>Thesis p. 207</small><h3>Motor and pneumatic commands</h3>Automatic and manual paths feed the motor and valve coils. Each valve direction checks the opposite coil, and parallel indicators mirror the commands.</figcaption></figure>
+</div></section>
+<section id="group4"><h2>Alarm logic<a href="#contents">Index ↑</a></h2>
+<div class="figures">
+<figure><a href="reference-images/p207-outputs-alarms-2.png" aria-label="Enlarge Initial alarm timing"><img loading="lazy" src="reference-images/p207-outputs-alarms-2.png" alt="Initial alarm timing"></a>
+<figcaption><small>Thesis p. 207</small><h3>Initial alarm timing</h3>The thesis shows a 30-second on-delay driven by ES and a pair of one-second pulse blocks for the initial interval.</figcaption></figure>
+<figure><a href="reference-images/p208-alarm-timing-1.png" aria-label="Enlarge Flasher and buzzer"><img loading="lazy" src="reference-images/p208-alarm-timing-1.png" alt="Flasher and buzzer"></a>
+<figcaption><small>Thesis p. 208</small><h3>Flasher and buzzer</h3>Both output networks select F1 before the delay expires and F2 afterward. The browser demonstration uses a persistent visual alarm.</figcaption></figure>
+<figure><a href="reference-images/p208-alarm-timing-2.png" aria-label="Enlarge Second alarm interval"><img loading="lazy" src="reference-images/p208-alarm-timing-2.png" alt="Second alarm interval"></a>
+<figcaption><small>Thesis p. 208</small><h3>Second alarm interval</h3>With T10 active, two pulse blocks use 0.25-second presets. These are diagram settings, not measured alarm response times.</figcaption></figure>
+</div></section>
+<section id="group5"><h2>Mixing timer<a href="#contents">Index ↑</a></h2>
+<div class="figures">
+<figure><a href="reference-images/p209-mixing-timer-fbd-1.png" aria-label="Enlarge Mixing counter · FBD"><img loading="lazy" src="reference-images/p209-mixing-timer-fbd-1.png" alt="Mixing counter · FBD"></a>
+<figcaption><small>Thesis p. 209</small><h3>Mixing counter · FBD</h3>The CTU counts pulses toward a preset of 10. Pause gates counting and reset logic clears the stored value. The simulator independently chooses a countdown in seconds.</figcaption></figure>
+</div></section>
+<section id="group6"><h2>Display logic<a href="#contents">Index ↑</a></h2>
+<div class="figures">
+<figure><a href="reference-images/p210-seven-segment-fbd-1.png" aria-label="Enlarge Display conversion · FBD"><img loading="lazy" src="reference-images/p210-seven-segment-fbd-1.png" alt="Display conversion · FBD"></a>
+<figcaption><small>Thesis p. 210</small><h3>Display conversion · FBD</h3>BIT_TO_WORD combines signal bits and WORD_TO_INT converts the result to an integer. The visible blocks alone do not establish the display count direction.</figcaption></figure>
+</div></section>
+<section id="group7"><h2>Mechanical &amp; pneumatic context<a href="#contents">Index ↑</a></h2>
+<div class="figures">
+<figure><a href="reference-images/p129-prototype-cad-1.jpeg" aria-label="Enlarge Assembled prototype"><img loading="lazy" src="reference-images/p129-prototype-cad-1.jpeg" alt="Assembled prototype"></a>
+<figcaption><small>Thesis p. 129</small><h3>Assembled prototype</h3>The CAD view shows the covered vessel, shaft support and frame with a lower actuator mounting point.</figcaption></figure>
+<figure><a href="reference-images/p129-prototype-cad-2.jpeg" aria-label="Enlarge Hinged cover"><img loading="lazy" src="reference-images/p129-prototype-cad-2.jpeg" alt="Hinged cover"></a>
+<figcaption><small>Thesis p. 129</small><h3>Hinged cover</h3>The open lid exposes the tapered vessel and the openings for the horizontal shaft.</figcaption></figure>
+<figure><a href="reference-images/p130-prototype-components-1.jpeg" aria-label="Enlarge Paddle detail"><img loading="lazy" src="reference-images/p130-prototype-components-1.jpeg" alt="Paddle detail"></a>
+<figcaption><small>Thesis p. 130</small><h3>Paddle detail</h3>The central hub carries two opposing blades. The hole through the hub is visible above the blades.</figcaption></figure>
+<figure><a href="reference-images/p130-prototype-components-2.jpeg" aria-label="Enlarge Shaft assembly photograph"><img loading="lazy" src="reference-images/p130-prototype-components-2.jpeg" alt="Shaft assembly photograph"></a>
+<figcaption><small>Thesis p. 130</small><h3>Shaft assembly photograph</h3>The photograph shows repeated paddle stations along the common shaft. It provides visual context for the animated cutaway.</figcaption></figure>
+<figure><a href="reference-images/p130-prototype-components-3.jpeg" aria-label="Enlarge Frame and actuator"><img loading="lazy" src="reference-images/p130-prototype-components-3.jpeg" alt="Frame and actuator"></a>
+<figcaption><small>Thesis p. 130</small><h3>Frame and actuator</h3>The side elevation shows the shaft bearings and inclined cylinder beneath the vessel. The simulation simplifies this linkage.</figcaption></figure>
+<figure><a href="reference-images/p094-pneumatic-circuit-1.png" aria-label="Enlarge Pneumatic circuit"><img loading="lazy" src="reference-images/p094-pneumatic-circuit-1.png" alt="Pneumatic circuit"></a>
+<figcaption><small>Thesis p. 94</small><h3>Pneumatic circuit</h3>The diagram connects a double-acting cylinder to a spring-centred 5/3 closed-centre valve and a regulated air supply.</figcaption></figure>
+</div></section>
+</main>
+<dialog aria-labelledby="figureTitle"><form method="dialog"><b id="figureTitle"></b><button type="button" id="zoom">Zoom in</button><button autofocus>Close</button></form><div class="viewport" tabindex="0" aria-label="Zoomed figure. Use arrow keys to pan."></div></dialog>
+<footer>Original 2024 graduation team figures</footer>
+<script>
+const viewer = document.querySelector('dialog')
+const viewport = viewer.querySelector('.viewport')
+const zoom = document.querySelector('#zoom')
+for (const link of document.querySelectorAll('figure a')) {
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    const img = link.firstElementChild.cloneNode()
+    document.querySelector('#figureTitle').textContent = img.alt
+    viewport.replaceChildren(img)
+    zoom.textContent = 'Zoom in'
+    zoom.onclick = () => {
+      const enlarged = img.classList.toggle('large')
+      zoom.textContent = enlarged ? 'Fit' : 'Zoom in'
+    }
+    viewer.showModal()
+    viewport.scrollTo(0,0)
+  }
+}
+</script></body></html>

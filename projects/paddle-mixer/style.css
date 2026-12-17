@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+body{margin:0;background:#08121f;color:#a6bad0;font:14px system-ui,sans-serif;--mint:#53e2c6;--line:#263c52}
+header,main,footer{width:min(1210px,95%);margin:auto}
+header,.row,label,h2,#sequence{display:flex;align-items:center;gap:10px}
+header{padding:24px 0;gap:16px}
+h1,h2,b{color:#eef6ff;margin:0}
+h1{font-size:clamp(18px,3vw,27px);letter-spacing:-.7px}
+.mark{font:44px monospace;color:var(--mint)}
+.tag,strong,small{margin-left:auto;font:12px monospace;letter-spacing:1px}
+.tag,strong{color:var(--mint);background:#103634;padding:7px 10px;border-radius:5px}
+main{display:grid;grid-template-columns:2fr minmax(330px,1fr);gap:16px}
+section{min-width:0;background:#101e30;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+h2{font-size:16px;height:53px;padding:0 20px;border-bottom:1px solid var(--line)}
+small,th{color:#92acc6}
+svg{display:block;width:100%;background:#0b1828}
+text{fill:#b5cce0;font:13px monospace;letter-spacing:1px}
+text[id],.on,time{fill:var(--mint);color:var(--mint)}
+#sequence{padding:16px 18px 0;gap:5px}
+#sequence span{flex:1;text-align:center;border-top:4px solid #33495f;padding:9px 0;font-size:13px}
+#sequence .on{border-color:var(--mint);background:#113535}
+#sequence .past{border-color:#278977}
+p{margin:6px 20px 16px;color:#c2d5e8}
+.pad{padding:16px;display:grid;gap:12px}
+button,input,select{background:#1b3047;border:1px solid #39536d;border-radius:7px;color:#edf6ff;font:600 14px system-ui;padding:10px;cursor:pointer}
+button{width:100%;min-height:42px}
+button:disabled{opacity:.42;cursor:default}
+button:hover:enabled{border-color:#fff}
+button[aria-pressed=true]{color:var(--mint);border-color:#35bfa9;background:#123d3e}
+#start{background:var(--mint);color:#082722}
+#emergency,.trip{background:#471f2c;color:#ff9fa4;border-color:#c35660}
+label{justify-content:space-between}
+input{width:83px}
+.clock{text-align:center;margin:5px}
+b{font:32px monospace}
+progress{display:block;width:100%;accent-color:var(--mint);height:9px;margin:6px 0 12px}
+#inlet{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th,#events div{text-align:left;padding:7px 16px;border-bottom:1px solid #203348}
+#events{max-height:264px;overflow:auto;font-size:13px}
+time{font:12px monospace;margin-right:14px}
+footer{padding:20px 0;font-size:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}.tag{font-size:10px}.mark{display:none}#sequence span{font-size:11px}td,th{padding:7px}header{gap:4px}small{letter-spacing:0}}
+.tabs,.archive nav{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{width:min(1210px,95%);margin:0 auto 16px}
+a{color:var(--mint)}
+.tabs a,.archive nav a{padding:9px 13px;border:1px solid var(--line);border-radius:7px;text-decoration:none}
+.tabs a[aria-current],.tabs a:hover,.archive nav a:hover{background:#123d3e;border-color:var(--mint)}
+.archive{grid-template-columns:1fr;line-height:1.55}
+.archive nav{padding:0 20px 16px}
+.archive h2{height:auto;min-height:54px;padding-block:10px}
+.archive h2 a{margin-left:auto;font-size:13px;white-space:nowrap}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;padding:16px}
+figure{margin:0;background:#0b1828;border-radius:8px;overflow:hidden}
+figure a{display:block;background:white;cursor:zoom-in}
+figure a:focus-visible,figure a:hover{outline:4px solid var(--mint);outline-offset:-4px}
+figure img{display:block;width:100%;height:clamp(170px,24vw,310px);object-fit:contain}
+figcaption{padding:16px}
+figcaption small{color:var(--mint)}
+h3{margin:4px 0;color:#edf6ff}
+dialog{width:95vw;max-width:1450px;padding:0;background:#101e30;border:1px solid #39536d;border-radius:10px}
+dialog::backdrop{background:#030b17eb}
+dialog form{display:flex;align-items:center;gap:8px;padding:12px}
+dialog #figureTitle{font:600 15px system-ui;margin-right:auto}
+dialog button{width:auto;flex-shrink:0}
+.viewport{overflow:auto;max-height:72vh;background:white}
+.viewport img{display:block;width:100%;max-height:72vh;object-fit:contain}
+.viewport img.large{width:200%;min-width:1450px;max-height:none}

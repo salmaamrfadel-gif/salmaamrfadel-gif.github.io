@@ -1,0 +1,42 @@
+.review-nav{display:flex;align-items:center;gap:6px;max-width:1210px;width:95%;padding:14px 0;margin:auto;flex-wrap:wrap;font:600 14px/1.35 system-ui;color:#d7e8f4}
+.review-nav a{color:inherit;text-decoration:none;padding:9px 12px;border-radius:6px}
+.review-nav a:first-child{margin-right:auto;letter-spacing:.04em;color:#70e1d2}
+.review-nav a:hover,.review-nav [aria-current]{background:#153d43;color:#70e1d2}
+.review-nav a:focus-visible,figure a:focus-visible{outline:2px solid #70e1d2}
+.review-extra{max-width:1210px;width:95%;margin:24px auto;line-height:1.6;font-size:16px}
+.review-extra h2{height:auto;padding:16px 20px}
+.review-extra p{margin:12px 20px}
+.review-extra a{color:#70e1d2}
+.review-extra .columns{display:grid;grid-template-columns:1fr 1fr}
+.review-extra h3{margin:16px 20px}
+.review-extra figure{margin:0;padding:16px}
+.review-extra img{width:100%;display:block}
+.review-extra figcaption{margin-top:12px}
+figure a:has(img),.review-image{cursor:zoom-in}
+.review-image{display:block;width:100%;height:100%}
+.review-image:focus-visible{outline:3px solid #70e1d2;outline-offset:-3px}
+body:has(dialog[open]){overflow:hidden}
+dialog.evidence{padding:0;background:#101e30;color:#f1f8ff;border:1px solid #39536d;border-radius:12px;width:min(96vw,1600px);max-width:96vw}
+.evidence form{display:flex;align-items:center;gap:10px;padding:12px;flex-wrap:wrap}
+.evidence strong{flex:1 1 200px;color:#dcebf7;background:none;font:600 14px/1.4 system-ui;margin:0;padding:0}
+.evidence button,.evidence a{font:600 14px system-ui;padding:9px 12px;color:#70e1d2;border:1px solid #367571;border-radius:6px;background:#0d2b37;text-decoration:none;cursor:pointer;width:auto}
+.evidence .pane{overflow:auto;max-height:70vh;background:#08121f;overscroll-behavior:contain}
+.evidence .pane img{width:100%;max-height:70vh;display:block;object-fit:contain;cursor:zoom-in}
+.evidence .pane img.full{width:200%;min-width:1250px;max-height:none;cursor:zoom-out}
+.evidence::backdrop{background:#020a13ed}
+@media(max-width:720px){
+.review-nav{gap:3px;font-size:13px;width:94%}
+.review-nav a{padding:9px 7px}
+.review-nav a:first-child{flex-basis:100%}
+.review-extra .columns{grid-template-columns:1fr}
+.archive dialog form{flex-wrap:wrap}
+dialog #figureTitle{flex-basis:100%}
+dialog form{flex-wrap:wrap}
+}
+@media(max-width:430px){
+.machine #sequence{display:grid;grid-template-columns:repeat(4,1fr)}
+.machine #sequence span{padding:5px 0}
+.machine svg{min-width:0}
+main:has(.machine){grid-template-columns:minmax(0,1fr)}
+main:has(.machine) td, main:has(.machine) th{font-size:12px;padding:6px 4px}
+}

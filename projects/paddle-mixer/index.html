@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Paddle Mixer — PLC Control &amp; HMI Simulation | Salma Amr Agamy</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../review.css"><link rel="stylesheet" href="../../portfolio.css"><body class="mixer"><nav class="review-nav" aria-label="Portfolio"><a href="../../index.html#projects">Salma Amr Agamy / Projects</a><a href="../paddle-mixer/index.html" aria-current="page">Paddle Mixer</a><a href="../am-robot/index.html">Eight-Wheel Robot</a><a href="../digital-factory/index.html">Digital Factory</a><a href="../../index.html#contact">Contact</a></nav>
+<header><div><p class="byline">Alexandria University · Bachelor’s team project · 2024</p>
+<h1>Automated Paddle Mixer</h1></div></header>
+<div class="mixer-story">
+<p>Our team designed, built and tested a physical paddle mixer based on Mondelez International’s factory requirements for mixing finished gum products before packaging. I was responsible for PLC programming across the operating modes, including control sequences and interlocks, and contributed to electrical wiring, motor integration, testing and troubleshooting.</p>
+<nav class="tabs" aria-label="Mixer sections"><a href="#simulation">Run HMI</a><a href="#prototype">Team prototype</a><a href="plc-programming.html">18 PLC diagrams</a><a href="plc-programming.html#group7">CAD and pneumatics</a></nav>
+<h2 id="simulation">Interactive HMI · 2026 reconstruction</h2>
+<p class="notice">AI-assisted browser simulation with no PLC or hardware connection. No machine safety certification.</p>
+</div><main>
+<section class="machine"><h2>Process overview <strong id="status"></strong></h2>
+<svg viewBox="0 0 720 380" role="img" aria-label="Animated side cutaway with nine paddle stations, hinged inlet, left drive and discharge cylinder">
+<defs>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#a8bdce"/><stop offset=".23" stop-color="#526d86"/><stop offset=".67" stop-color="#253c53"/><stop offset="1" stop-color="#647f96"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#172e43"/><stop offset="1" stop-color="#0b1828"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1b3146"/></pattern>
+</defs>
+<path fill="url(#grid)" d="M0 0H720V380H0z"/>
+<g stroke="#708da5" stroke-width="2" fill="url(#steel)">
+<path d="M174 193h16v144h-16zM568 193h16v144h-16zM157 336h50v8h-50zM551 336h50v8h-50z"/>
+<path d="M184 99H574V203L506 280H252L184 203Z"/>
+<path fill="url(#glass)" d="M200 116H558V199L494 264H264L200 199Z"/>
+<g id="lid"><rect x="177" y="86" width="404" height="14" rx="4"/><path fill="none" stroke-width="6" d="M340 86V74H412V86"/></g>
+<circle cx="577" cy="94" r="6"/>
+<path d="M116 185H604V197H116z"/>
+<rect x="47" y="154" width="105" height="74" rx="15"/>
+<path stroke-width="4" d="M85 165h56M85 177h56M85 189h56M85 201h56M85 213h56"/>
+<circle cx="57" cy="191" r="34" fill="#132838"/>
+<path id="fan" stroke="#51d9c2" stroke-width="7" d="M57 167v48M33 191h48M40 174l34 34M40 208l34-34"/>
+<g id="paddles"></g>
+<path d="M332 280h94v20h-94z" fill="#091624"/>
+<g id="door"><path d="M328 296h102v9H328z" fill="#4dd6bd"/><circle cx="335" cy="301" r="6"/></g>
+<g id="ram"><path id="rod" vector-effect="non-scaling-stroke" d="M0 -4H1V4H0z"/><rect x="0" y="-10" width="116" height="20" rx="3"/><path stroke="#54ddc6" stroke-width="5" d="M10 -10v20M106 -10v20"/></g>
+</g>
+<path id="flow" stroke="#51e5c8" stroke-dasharray="5 8" stroke-width="5" d="M362 303v69M380 303v69M398 303v69"/>
+<g fill="none" stroke="#7092ad"><path d="M89 147V107H31M490 79L521 35H620M436 303L474 328H542M243 337V358H126"/></g>
+<text x="30" y="79">DRIVE MOTOR</text><text x="30" y="98" id="drive"></text>
+<text x="530" y="27">INPUT GATE</text><text x="530" y="53" id="input"></text>
+<text x="472" y="321">OUTLET</text><text x="472" y="348" id="output"></text>
+<text x="126" y="375">PNEUMATIC CYLINDER</text>
+</svg>
+<div id="sequence"></div><p id="hint" role="status"></p></section>
+<section><h2>Operator controls</h2><div class="pad">
+<div class="row"><button id="auto">Automatic</button><button id="manual">Manual</button></div>
+<div id="timing"><label>Mix preset (s) <input id="preset" type="number" value="10" min="1" max="600"></label>
+<div class="clock"><b id="time"></b> remaining</div><progress id="progress"></progress>
+<button id="demand" aria-describedby="demand-help"></button><p class="demand-help" id="demand-help">ON: next process is ready to receive material. OFF: discharge waits; mixing continues.</p></div>
+<div id="jog" hidden><button id="inlet"></button><div class="row"><button id="open">Open outlet</button><button id="close">Close outlet</button></div></div>
+<div class="row"><button id="start">▶ Start</button><button id="stop">■ Stop</button></div>
+<div class="row"><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<label>Motor fault<select id="fault"><option value="">None</option><option>Overload</option><option>Motor trip</option><option>Feedback loss</option></select></label>
+<button id="emergency">Emergency stop</button></div></section>
+<section><h2>Live PLC I/O <small>Simulated signals</small></h2><table><thead><tr><th>Input</th><th>State</th><th>Output</th><th>State</th></tr></thead><tbody id="signals"></tbody></table></section>
+<section><h2>Event log <small>Newest first</small></h2><div id="events"></div></section>
+</main>
+<section id="prototype" class="review-extra"><h2>2024 team prototype</h2><div class="gallery"><figure><a href="reference-images/p129-prototype-cad-1.jpeg"><img loading="lazy" src="reference-images/p129-prototype-cad-1.jpeg" alt="Assembled prototype · Team CAD, p. 129"></a><figcaption>Assembled prototype · Team CAD, p. 129</figcaption></figure><figure><a href="reference-images/p130-prototype-components-2.jpeg"><img loading="lazy" src="reference-images/p130-prototype-components-2.jpeg" alt="Paddle shaft · Original component photograph, p. 130"></a><figcaption>Paddle shaft · Original component photograph, p. 130</figcaption></figure></div>
+<details class="technical"><summary>PLC interlocks and electrical troubleshooting</summary>
+<p>The team design used a Modicon M340. My PLC programming work covered different operating modes and the interlock that stops the motor when a door sensor loses its closed signal. I investigated a PLC shutdown associated with wiring and fuse issues and a faulty motor, and documented the operating modes.</p>
+<p><a href="plc-programming.html#group2">Motor interlock · p. 199</a> · <a href="plc-programming.html#group3">Output control · p. 207</a> · <a href="plc-programming.html#group7">Pneumatic circuit · p. 94</a></p></details>
+<details class="technical"><summary>Automatic and manual operation</summary>
+<p><b>Automatic.</b> Set the time, then press Start. The motor runs with both gates closed. Downstream demand represents whether the next process is ready to receive material. Changing demand to OFF during mixing does not stop the motor. The timed cycle finishes and waits with the outlet closed until demand is ON. Turning demand OFF during discharge closes the outlet. Pause retains elapsed time.</p>
+<p><b>Manual.</b> Stop the motor before moving either gate. Close both gates to enable a new motor start. After a simulated fault, clear its input, release the emergency stop if active, reset and start separately.</p>
+<p>The reconstruction assumes a loaded batch and ideal feedback. The original diagrams do not fully establish alarm timing or motor feedback behavior. Twelve software tests exercise the browser model.</p>
+<a href="plc-programming.html">Original 2024 thesis figures and page references</a></details></section>
+<footer><a href="../../index.html#projects">Back to all projects</a> · 2024 team design and 2026 educational simulation</footer>
+<script src="control.js"></script><script src="panel.js"></script><script src="../viewer.js"></script></body></html>
